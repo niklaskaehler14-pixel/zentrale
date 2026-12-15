@@ -120,6 +120,20 @@
             document.getElementById('settingsModal').style.display = 'none';
         };
 
+        // Wechsel zwischen Anmelden und Registrieren. Muss im Modul liegen, weil translations/currentLang nur hier existieren
+        // (vorher stand die Funktion in einem eigenen <script> und brach mit einem ReferenceError ab).
+        window.switchAuth = () => {
+            const b = document.getElementById('mainBtn');
+            const s = document.getElementById('switchMode');
+            const t = document.querySelector('#authSection h2');
+            const t2 = translations[currentLang];
+            const toReg = b.dataset.mode === 'login';
+            b.dataset.mode = toReg ? 'register' : 'login';
+            b.innerText = toReg ? t2.reg : t2.login;
+            t.innerText = toReg ? t2.reg : t2.login;
+            s.innerText = toReg ? t2.switchLog : t2.switchReg;
+        };
+
         window.scrollToAdd = (e) => { e.preventDefault(); document.getElementById('addSection').scrollIntoView({ behavior: 'smooth' }); };
     </script>
 
@@ -239,19 +253,5 @@
     
     <div id="settingsModal" class="modal"><div class="modal-content"><h2>Settings</h2><p id="userEmailDisplay" style="color:#4facfe; margin-bottom:20px"></p><button class="btn-main" onclick="logout()" style="background:#ef4444" data-t="logout">Abmelden</button><p onclick="toggleSettings()" style="cursor:pointer; opacity:0.5; margin-top:20px">Schließen</p></div></div>
 
-    <script>
-        function switchAuth() {
-            const b = document.getElementById('mainBtn');
-            const s = document.getElementById('switchMode');
-            const t = document.querySelector('h2');
-            if(b.dataset.mode === 'login') {
-                b.dataset.mode = 'register'; b.innerText = translations[currentLang].reg;
-                t.innerText = translations[currentLang].reg; s.innerText = translations[currentLang].switchLog;
-            } else {
-                b.dataset.mode = 'login'; b.innerText = translations[currentLang].login;
-                t.innerText = translations[currentLang].login; s.innerText = translations[currentLang].switchReg;
-            }
-        }
-    </script>
 </body>
 </html>
